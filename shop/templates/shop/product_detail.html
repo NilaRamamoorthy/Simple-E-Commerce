@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <h4>{{ product.price }} AED</h4>
+
+    {% if product.is_in_stock %}
+      <form method="post" action="{% url 'shop:add-to-cart' product.pk %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="quantity">Quantity</label>
+          <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" max="{{ product.stock }}">
+        </div>
+        <button class="btn btn-success" type="submit">Add to cart</button>
+      </form>
+    {% else %}
+      <div class="alert alert-danger">Out of Stock</div>
+    {% endif %}
+
+    {% if user.is_staff %}
+      <a href="{% url 'shop:product-edit' product.pk %}" class="btn btn-warning mt-2">Edit</a>
+      <a href="{% url 'shop:product-delete' product.pk %}" class="btn btn-danger mt-2">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Simple Shop{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'shop:product-list' %}">SimpleShop</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:product-list' %}">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:cart' %}">Cart</a></li>
+        
+{% if user.is_staff %}
+  <li class="nav-item"><a class="nav-link" href="{% url 'shop:product-add' %}">Add Product</a></li>
+{% endif %}
+      </ul>
+    <ul class="navbar-nav">
+  {% if user.is_authenticated %}
+    <li class="nav-item"><span class="nav-link">Hi, {{ user.username }}</span></li>
+    <li class="nav-item">
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-link nav-link" style="display:inline; padding:0;">
+      Logout
+    </button>
+  </form>
+</li>
+
+  {% else %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}?next={{ request.path }}">Login</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+  {% endif %}
+</ul>
+
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags }} alert-dismissible fade show" role="alert">
+        {{ m }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

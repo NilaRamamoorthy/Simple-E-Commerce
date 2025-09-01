@@ -1,0 +1,34 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if items %}
+<table class="table">
+  <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Line</th><th></th></tr></thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.product.name }}</td>
+      <td>{{ item.product.price }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.line_total }}</td>
+      <td>
+        <form method="post" action="{% url 'shop:remove-from-cart' item.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-danger">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="3" class="text-end"><strong>Total:</strong></td>
+      <td colspan="2"><strong>{{ total }}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<a href="{% url 'shop:checkout' %}" class="btn btn-primary">Checkout</a>
+
+{% else %}
+  <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
